@@ -1,15 +1,12 @@
-// Todas as chamadas ao servidor ficam aqui. v=20261203b
+// Todas as chamadas ao servidor ficam aqui.
 const API = {
-  // No GitHub Pages (ou outro domínio) aponta para a API; no servidor local usa /api.
-  base: /^(https?:)?\/\//.test(location.origin) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? 'https://inprofessor.com.br/api'
-    : '/api',
+  base: '/api',
   async request(caminho, { metodo = 'GET', corpo, redirecionar401 = true } = {}) {
     let resp;
     try {
       resp = await fetch(this.base + caminho, {
         method: metodo,
-        credentials: 'include',
+        credentials: 'same-origin',
         headers: corpo === undefined ? {} : { 'Content-Type': 'application/json' },
         body: corpo === undefined ? undefined : JSON.stringify(corpo)
       });
