@@ -2,7 +2,7 @@
 const API = {
   // No GitHub Pages (ou outro domínio) aponta para a API; no servidor local usa /api.
   base: /^(https?:)?\/\//.test(location.origin) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? 'https://64.181.168.106:5001/api'
+    ? 'https://inprofessor.com.br/api'
     : '/api',
   async request(caminho, { metodo = 'GET', corpo, redirecionar401 = true } = {}) {
     let resp;
