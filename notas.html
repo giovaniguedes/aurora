@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INPRO – Presença e notas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Menu principal"></aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="top">
+      <button class="menu-m" id="menuM" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <h1 id="titulo"></h1>
+      <span class="sp"></span>
+      <div class="chip"><span class="avatar" data-avatar aria-hidden="true">A</span><span data-usuario>Usuário</span></div>
+    </header>
+    <p class="sub-t" id="info"></p>
+    <div class="tabs" id="tabs"><button data-v="l" aria-selected="true">Lançamento</button><button data-v="g" aria-selected="false">Visão geral</button><button data-v="a" aria-selected="false">Alunos</button></div>
+    <section id="geral"></section>
+    <section id="alunosTab"></section>
+    <section id="consultaView"><label class="cs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input id="cq" type="search" placeholder="Digite o nome do aluno" autocomplete="off" aria-label="Nome do aluno"></label><div class="cres" id="cres"></div><div id="cficha"></div></section>
+    <div class="tools">
+      <div class="t1">
+        <div class="dwrap"><label class="fld">Data da aula <input type="text" id="dt" readonly size="10" aria-label="Data da aula"></label><div class="cal" id="cal" hidden></div></div>
+        <label class="fld">Ciclo <select id="cic"><option value="0">Word</option><option value="1">Excel</option><option value="2">PowerPoint</option><option value="3">Ferramentas Online</option><option value="4">Canva</option><option value="5">Photoshop</option></select></label>
+        <label class="fld">Lançamento <select id="tipo"><option value="n">Aula sem nota</option><option value="p1">Prova 1</option><option value="p2">Prova 2</option><option value="b">Bônus</option></select></label>
+        <button class="btn reg" id="reg">Registrar aula</button>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span>Aula<b id="st"></b></span>
+        <span>Aula do ciclo<b id="sNum"></b></span>
+        <span>Presentes<b id="sPres"></b></span>
+        <span>Ausentes<b id="sAus"></b></span>
+        <span>Frequência do dia<b id="sMed"></b></span>
+      </div>
+    </div>
+    <p class="msg" id="msg" role="alert"></p>
+    <div class="tbar"><button class="btn alt" id="todos">Marcar todos presentes</button><label class="chk"><input type="checkbox" id="shd"> Mostrar alunos que saíram</label></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Aluno</th><th>Presença</th><th class="n">Faltas</th><th class="n">Prova 1</th><th class="n">Prova 2</th><th class="n">Bônus</th><th class="n">Total</th><th>Situação</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<dialog id="dlgB"><h3 id="bh"></h3><p id="bsub"></p><div class="bwrap"><table><thead><tr><th>Ciclo</th><th class="n">Frequência</th><th class="n">Prova 1</th><th class="n">Prova 2</th><th class="n">Bônus</th><th class="n">Total</th></tr></thead><tbody id="bt"></tbody></table></div><div class="da"><button class="btn alt" id="bclose">Fechar</button></div></dialog>
+<dialog id="dlgA"><h3 id="ah"></h3><p id="ap"></p><label id="lN">Nome (gravado com até 40 caracteres) <input type="text" id="an"></label><label id="lL">Nomes, um por linha (gravados com até 40 caracteres cada) <textarea id="al" rows="6"></textarea></label><label id="lT"><span id="lTt"></span><select id="at"></select></label><label id="lD"><span id="ldt"></span><input type="date" id="ad"></label><p class="aw" id="aw"></p><div class="da"><button class="btn alt" id="ano">Cancelar</button><button class="btn" id="ays">Confirmar</button></div></dialog>
+<dialog id="dlg"><h3 id="dh"></h3><p id="dp"></p><label id="dmL">Motivo <select id="dm"><option value="d">Desistiu</option><option value="c">Concluiu o curso</option></select></label><label><span id="ddt">Data de saída</span><input type="date" id="dd"></label><div class="da"><button class="btn alt" id="dno">Cancelar</button><button class="btn" id="dyes">Confirmar</button></div></dialog>
+<script src="js/tema.js"></script>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/paginas/notas.js"></script>
+</body>
+</html>

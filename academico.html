@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INPRO – Acadêmico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Menu principal"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="top">
+      <button class="menu-m" id="menuM" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <h1>Acadêmico</h1>
+      <span class="sp"></span>
+      <div class="chip"><span class="avatar" data-avatar aria-hidden="true">A</span><span data-usuario>Usuário</span></div>
+    </header>
+    <div class="tabs" id="tabs"><button data-p="controle" aria-selected="true">Controle de aula</button></div>
+    <section id="controle">
+      <div class="acad-form">
+        <label>Turma <select id="trm"></select></label>
+        <label>Data <input type="date" id="dta"></label>
+        <p class="acad-resumo" id="resumoAula"></p>
+        <label class="acad-ct">Conteúdo ministrado
+          <input id="ct" type="text" maxlength="160" autocomplete="off" placeholder="Ex.: Excel – fórmulas PROCV e SE">
+          <small><span id="cont">0</span>/160</small>
+        </label>
+        <div class="acad-acoes">
+          <button class="btn" id="salvar">Salvar conteúdo</button>
+          <span class="acad-msg" id="aviso" role="status"></span>
+        </div>
+      </div>
+      <h2 class="acad-h">Últimos registros da turma</h2>
+      <div class="tw2">
+        <table id="tabReg">
+          <thead><tr><th>Data</th><th>Dia</th><th>Aula</th><th>Ciclo</th><th>Conteúdo</th><th class="acts">Ações</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="dlgX">
+  <h3>Excluir registro?</h3>
+  <p id="xsub"></p>
+  <p class="aw" id="xerro"></p>
+  <div class="da"><button class="btn alt" id="xno">Cancelar</button><button class="btn bad" id="xyes">Excluir</button></div>
+</dialog>
+<script src="js/tema.js"></script>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/paginas/academico.js"></script>
+</body>
+</html>

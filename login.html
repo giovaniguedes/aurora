@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INPRO – Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="login-page">
+<main class="login-card">
+  <div class="logo" aria-hidden="true">I</div>
+  <h1>INPRO</h1>
+  <p>Entre para lançar presença, notas e acompanhar as turmas.</p>
+  <form id="form">
+    <label>Usuário<input id="login" type="text" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="login-msg" id="msg" role="alert"></p>
+  </form>
+</main>
+<script src="js/tema.js"></script>
+<script src="js/api.js"></script>
+<script src="js/paginas/login.js"></script>
+</body>
+</html>
