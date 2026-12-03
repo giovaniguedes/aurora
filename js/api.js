@@ -1,4 +1,4 @@
-// Todas as chamadas ao servidor ficam aqui.
+// Todas as chamadas ao servidor ficam aqui. v=20261203b
 const API = {
   // No GitHub Pages (ou outro domínio) aponta para a API; no servidor local usa /api.
   base: /^(https?:)?\/\//.test(location.origin) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
